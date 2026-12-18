@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bonface.dev | Personal Website</title>
+    <title>Tech Geeks | Bonface Kiplangat</title>
 
     <style>
         :root {
@@ -77,13 +77,13 @@
         }
 
         .brand-mark {
-            width: 30px;
-            height: 30px;
+            width: 32px;
+            height: 32px;
             border-radius: 8px;
             background: linear-gradient(135deg, #38bdf8, #2563eb);
             display: inline-grid;
             place-items: center;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 800;
             color: #fff;
         }
@@ -155,6 +155,24 @@
         .hero h1 span {
             display: block;
             color: var(--accent-bright);
+        }
+
+        #typing-text {
+            display: block;
+            min-height: 1.15em;
+        }
+
+        #typing-text::after {
+            content: "|";
+            margin-left: 4px;
+            color: var(--accent-bright);
+            animation: blink 0.8s steps(1) infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
         }
 
         .hero-sub {
@@ -279,14 +297,20 @@
             color: var(--muted);
         }
 
-        /* Glass Cards Row (Skills) */
+        /* Glass Cards */
         .cards-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 20px;
         }
 
+        #projects .cards-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
         .glass-card {
+            display: flex;
+            flex-direction: column;
             padding: 28px 24px;
             border-radius: 18px;
             background: var(--surface);
@@ -370,20 +394,29 @@
         .project-link {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            margin-top: 18px;
-            padding: 10px 16px;
-            border-radius: 999px;
-            background: rgba(59, 130, 246, 0.22);
-            border: 1px solid rgba(96, 165, 250, 0.45);
-            color: #fff;
+            align-self: flex-start;
+            margin-top: auto;
+            padding-top: 18px;
             text-decoration: none;
             font-size: 14px;
             font-weight: 600;
         }
 
-        .project-link:hover {
+        .project-link span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: rgba(59, 130, 246, 0.22);
+            border: 1px solid rgba(96, 165, 250, 0.45);
+            color: #fff;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .project-link:hover span {
             background: #2563eb;
+            transform: translateY(-1px);
         }
 
         /* Contact & Footer */
@@ -400,6 +433,10 @@
             font-size: 20px;
             font-weight: 600;
             text-decoration: none;
+        }
+
+        .contact-box a:hover {
+            text-decoration: underline;
         }
 
         footer {
@@ -421,6 +458,7 @@
             }
 
             .cards-grid,
+            #projects .cards-grid,
             .about-grid {
                 grid-template-columns: 1fr;
             }
@@ -444,8 +482,8 @@
     <header>
         <nav>
             <a class="brand" href="#home">
-                <span class="brand-mark">B</span>
-                <span>Bonface.dev</span>
+                <span class="brand-mark">TG</span>
+                <span>Tech Geeks</span>
             </a>
             <ul>
                 <li><a href="#home">Home</a></li>
@@ -462,7 +500,7 @@
             <div class="eyebrow">Personal Portfolio</div>
             <h1>
                 Hi, I'm Bonface
-                <span>Web &amp; Cloud Developer</span>
+                <span id="typing-text">Cloud Engineer</span>
             </h1>
             <p class="hero-sub">
                 Computer Science and Mathematics student building modern web interfaces,
@@ -532,7 +570,7 @@
                     <span>GitHub Builds</span>
                 </div>
             </div>
-            <a href="#contact" class="btn-primary">Get Free Quote / Reach Out &rarr;</a>
+            <a href="#contact" class="btn-primary">Reach Out &rarr;</a>
         </div>
 
         <section class="block" id="about">
@@ -550,13 +588,13 @@
                     <ul>
                         <li>Linux</li>
                         <li>HTML &amp; CSS</li>
-                        <li>Programming</li>
+                        <li>Python &amp; Networking</li>
                     </ul>
                 </article>
                 <article class="glass-card">
                     <h3>Goals</h3>
                     <ol>
-                        <li>Become a strong web developer</li>
+                        <li>Build cloud-ready systems</li>
                         <li>Master modern CSS &amp; UI design</li>
                         <li>Ship production-grade projects</li>
                     </ol>
@@ -567,26 +605,51 @@
         <section class="block" id="projects">
             <div class="section-heading">
                 <h2>Projects</h2>
-                <p>Selected repositories and builds</p>
+                <p>Selected repositories and labs</p>
             </div>
             <div class="cards-grid">
                 <article class="glass-card">
-                    <h3>Personal Website</h3>
+                    <h3>Personal Portfolio</h3>
                     <p>Responsive portfolio designed with dark navy glassmorphism and Flexbox/Grid.</p>
-                    <a href="#home" class="project-link">View Live &rarr;</a>
+                    <a href="https://github.com/bonfacekiplangat/personal-portfolio"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="project-link">
+                        <span>GitHub &#8599;</span>
+                    </a>
                 </article>
+
                 <article class="glass-card">
                     <h3>Linux Labs</h3>
                     <p>Practical Linux administration, security hardening, and lab documentation.</p>
-                    <a href="https://github.com/bonfacekiplangat/cloud-linux-learnings" target="_blank" rel="noopener noreferrer" class="project-link">
-                        View Repository &rarr;
+                    <a href="https://github.com/bonfacekiplangat/cloud-linux-learnings"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="project-link">
+                        <span>GitHub &#8599;</span>
                     </a>
                 </article>
+
                 <article class="glass-card">
-                    <h3>Python Calculator</h3>
-                    <p>Command-line and logic exercises built in Python.</p>
-                    <a href="https://github.com/bonfacekiplangat" target="_blank" rel="noopener noreferrer" class="project-link">
-                        View GitHub &rarr;</a>
+                    <h3>Python Project</h3>
+                    <p>Command-line scripts and programming exercises built in Python.</p>
+                    <a href="https://github.com/bonfacekiplangat/python-project"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="project-link">
+                        <span>GitHub &#8599;</span>
+                    </a>
+                </article>
+
+                <article class="glass-card">
+                    <h3>CCNA Networking</h3>
+                    <p>CCNA 200-301 networking lab topologies covering VLANs, routing, and NAT.</p>
+                    <a href="https://github.com/bonfacekiplangat/ccna--networking-labs"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="project-link">
+                        <span>GitHub &#8599;</span>
+                    </a>
                 </article>
             </div>
         </section>
@@ -594,15 +657,59 @@
         <section class="block" id="contact">
             <div class="contact-box">
                 <h2>Contact Me</h2>
-                <p>Open to collaborations, lab discussions, and development opportunities.</p>
+                <p>Open to collaborations, lab discussions, and engineering opportunities.</p>
                 <a href="mailto:kiplangatbonface6@gmail.com">kiplangatbonface6@gmail.com</a>
             </div>
         </section>
     </main>
 
     <footer>
-        Modern &bull; Fast &bull; Structured &mdash; Bonface.dev
+        Modern &bull; Fast &bull; Structured &mdash; Tech Geeks
     </footer>
+
+    <script>
+        const typingText = document.getElementById("typing-text");
+
+        const words = [
+            "Web Developer",
+            "Cloud Engineer",
+            "Linux Enthusiast",
+            "DevOps Engineer"
+        ];
+
+        let wordIndex = 0;
+        let letterIndex = 0;
+        let deleting = false;
+
+        function typeEffect() {
+            const currentWord = words[wordIndex];
+
+            if (deleting) {
+                letterIndex--;
+            } else {
+                letterIndex++;
+            }
+
+            typingText.textContent = currentWord.substring(0, letterIndex);
+
+            let speed = deleting ? 60 : 100;
+
+            if (!deleting && letterIndex === currentWord.length) {
+                speed = 1200;
+                deleting = true;
+            } else if (deleting && letterIndex === 0) {
+                deleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                speed = 400;
+            }
+
+            setTimeout(typeEffect, speed);
+        }
+
+        if (typingText) {
+            typeEffect();
+        }
+    </script>
 </body>
 
 </html>
